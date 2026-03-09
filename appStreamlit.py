@@ -22,18 +22,21 @@ from openpyxl.cell.cell import MergedCell
 # =========================
 # CONFIG TESSERACT
 # =========================
+import os
+import sys
 import shutil
-
+import pytesseract
 
 def app_base_path() -> str:
     if getattr(sys, "frozen", False):
         return os.path.dirname(sys.executable)
     return os.path.dirname(os.path.abspath(__file__))
 
-
 BASE_DIR = app_base_path()
+
 LOCAL_TESSERACT_EXE = os.path.join(BASE_DIR, "Tesseract-OCR", "tesseract.exe")
 LOCAL_TESSDATA_DIR = os.path.join(BASE_DIR, "Tesseract-OCR", "tessdata")
+
 SYSTEM_TESSERACT = shutil.which("tesseract")
 
 if os.path.exists(LOCAL_TESSERACT_EXE):
@@ -48,6 +51,7 @@ else:
 
 if TESSERACT_EXE:
     pytesseract.pytesseract.tesseract_cmd = TESSERACT_EXE
+
 if TESSDATA_DIR:
     os.environ["TESSDATA_PREFIX"] = TESSDATA_DIR
 
@@ -1006,4 +1010,5 @@ if run:
 
         except Exception as e:
             st.exception(e)
+
 
